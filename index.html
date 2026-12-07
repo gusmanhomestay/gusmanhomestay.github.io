@@ -3693,6 +3693,7 @@ let currentLang = 'id';
 function setLanguage(lang){
   currentLang = lang;
   document.body.dataset.lang = lang;
+  document.documentElement.lang = lang;
 
   /* 🔥 SAVE language so gallery can read it */
   localStorage.setItem('lang', lang);
