@@ -2202,7 +2202,7 @@ body[data-theme="dark"] .theme-btn.active{
 </span>
 </div>
       
-<script src="https://app.innrow.com/embed.js" data-innrow="gusman-nagreg" data-mode="inline" async></script><a href="https://innrow.com/?ref=widget" data-innrow-credit>Pemesanan oleh InnRow</a>
+<div id="innrow-widget"></div><a href="https://innrow.com/?ref=widget" data-innrow-credit>Pemesanan oleh InnRow</a>
       
         <!-- 🔽 ADD THIS HERE -->
 <button
@@ -3701,6 +3701,21 @@ body[data-theme="dark"] .theme-btn.active{
 ========================= */
 let currentLang = 'id';
 
+/* Load InnRow with the currently selected site language. The widget's
+   documented data-lang option selects a language for the embedded widget. */
+function loadInnrowWidget(lang){
+  const host = document.getElementById('innrow-widget');
+  if(!host) return;
+  host.replaceChildren();
+  const script = document.createElement('script');
+  script.src = 'https://app.innrow.com/embed.js';
+  script.async = true;
+  script.setAttribute('data-innrow', 'gusman-nagreg');
+  script.setAttribute('data-mode', 'inline');
+  script.setAttribute('data-lang', lang);
+  host.appendChild(script);
+}
+
 /* =========================
    LANGUAGE
 ========================= */
@@ -3708,6 +3723,7 @@ function setLanguage(lang){
   currentLang = lang;
   document.body.dataset.lang = lang;
   document.documentElement.lang = lang;
+  loadInnrowWidget(lang);
 
   /* 🔥 SAVE language so gallery can read it */
   localStorage.setItem('lang', lang);
@@ -3989,92 +4005,17 @@ function initRevealAnimations(){
     if(!el.classList.contains('is-visible')) io.observe(el);
   });
 }
-function sanitizeNumericInputs(){
-  const adultsEl = document.getElementById('adults');
-  const childrenEl = document.getElementById('children');
-  if(!adultsEl || !childrenEl) return;
-
-  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-
-  [adultsEl, childrenEl].forEach(el=>{
-    // ✅ When user focuses, select all text so typing replaces (fixes 12,13,14)
-    el.addEventListener('focus', ()=>{
-      el.select?.();
-    });
-
-    // ✅ While typing: keep only digits, allow empty temporarily
-    el.addEventListener('input', ()=>{
-      el.value = el.value.replace(/[^\d]/g,'');
-    });
-
-    // ✅ Only when leaving field: set defaults + enforce limits
-    el.addEventListener('blur', ()=>{
-      if(el.value === ''){
-        el.value = (el.id === 'adults') ? '1' : '0';
-      }
-
-      let val = parseInt(el.value, 10);
-      if(isNaN(val)) val = (el.id === 'adults') ? 1 : 0;
-
-      if(el.id === 'adults') val = clamp(val, 1, 6);
-      if(el.id === 'children') val = clamp(val, 0, 6);
-
-      el.value = String(val);
-
-      // update price with your existing function name:
-      updatePrice(el.id);
-    });
-  });
-}
 /* =========================
    INIT (CLEAN – SINGLE SOURCE OF TRUTH)
 ========================= */
 document.addEventListener('DOMContentLoaded', () => {
 
-  setLanguage('id');        // 1️⃣ show correct .lang elements
+  setLanguage(localStorage.getItem('lang') || 'id'); // Restore selected page language
   applyAutoTheme();
-  sanitizeNumericInputs();
   
 updateTimeWIB();
 setInterval(updateTimeWIB, 15000);
 initLightbox();
-
-  /* ---------- DEFAULT DATES ---------- */
-  const today = new Date();
-  const tomorrow = new Date(today);
-  tomorrow.setDate(today.getDate() + 1);
-
-  const format = d =>
-    d.getFullYear() + '-' +
-    String(d.getMonth()+1).padStart(2,'0') + '-' +
-    String(d.getDate()).padStart(2,'0');
-
-  const checkinEl  = document.getElementById('checkin');
-  const checkoutEl = document.getElementById('checkout');
-  const adultsEl   = document.getElementById('adults');
-  const childrenEl = document.getElementById('children');
-
-  checkinEl.value  = format(today);
-  checkoutEl.value = format(tomorrow);
-
-  if(!adultsEl.value || adultsEl.value === '0') adultsEl.value = '4';
-  if(!childrenEl.value) childrenEl.value = '0';
-
-  ['input','change'].forEach(evt=>{
-    adultsEl.addEventListener(evt, ()=>updatePrice('adults'));
-    childrenEl.addEventListener(evt, ()=>updatePrice('children'));
-    checkinEl.addEventListener(evt, ()=>{
-      autoFixCheckout();
-      updatePrice('checkin');
-    });
-    checkoutEl.addEventListener(evt, ()=>{
-      autoFixCheckout();
-      updatePrice('checkout');
-    });
-  });
-
-  autoFixCheckout();
-  updatePrice('init');
 
   initRevealAnimations();
 });
