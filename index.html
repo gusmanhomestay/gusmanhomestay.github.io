@@ -1966,13 +1966,6 @@ body[data-theme="dark"] .theme-btn.active{
 /* Map CTA: show only the selected language */
 .map-btn .lang{display:none !important;}
 .map-btn .lang.active{display:block !important;}
-
-.innrow-centered {
-  width: 100%;
-  max-width: 420px;
-  margin-left: auto;
-  margin-right: auto;
-}
     
 </style>
 <link rel="stylesheet" href="/css/patch.css">
@@ -2211,8 +2204,6 @@ body[data-theme="dark"] .theme-btn.active{
 </div>
       
 <div id="innrow-search-widget" class="innrow-centered"></div>
-<div id="innrow-button-widget" class="innrow-centered"></div>
-<a href="https://innrow.com/?ref=widget" data-innrow-credit></a>
       
         <!-- 🔽 ADD THIS HERE -->
 <button
@@ -3718,15 +3709,6 @@ function loadInnrowWidgets(lang) {
     {
       id: 'innrow-search-widget',
       mode: 'search'
-    },
-    {
-      id: 'innrow-button-widget',
-      label: {
-        id: 'Pesan sekarang',
-        en: 'Book now',
-        de: 'Jetzt buchen',
-        it: 'Prenota ora'
-      }[lang] || 'Book now'
     }
   ];
 
@@ -3744,10 +3726,6 @@ function loadInnrowWidgets(lang) {
 
     if (widget.mode) {
       script.setAttribute('data-mode', widget.mode);
-    }
-
-    if (widget.label) {
-      script.setAttribute('data-label', widget.label);
     }
 
     host.appendChild(script);
