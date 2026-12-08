@@ -2203,11 +2203,7 @@ body[data-theme="dark"] .theme-btn.active{
 </div>
       
 <div id="innrow-widget"></div>
-<a href="https://innrow.com/?ref=widget" data-innrow-credit></a>
-
 <div id="innrow-search-widget"></div>
-<a href="https://innrow.com/?ref=widget" data-innrow-credit></a>
-
 <div id="innrow-button-widget"></div>
 <a href="https://innrow.com/?ref=widget" data-innrow-credit></a>
       
@@ -3710,17 +3706,43 @@ let currentLang = 'id';
 
 /* Load InnRow with the currently selected site language. The widget's
    documented data-lang option selects a language for the embedded widget. */
-function loadInnrowWidget(lang){
-  const host = document.getElementById('innrow-widget');
-  if(!host) return;
-  host.replaceChildren();
-  const script = document.createElement('script');
-  script.src = 'https://app.innrow.com/embed.js';
-  script.async = true;
-  script.setAttribute('data-innrow', 'gusman-nagreg');
-  script.setAttribute('data-mode', 'inline');
-  script.setAttribute('data-lang', lang);
-  host.appendChild(script);
+function loadInnrowWidgets(lang) {
+  const widgets = [
+    { id: 'innrow-widget', mode: 'inline' },
+    { id: 'innrow-search-widget', mode: 'search' },
+    {
+      id: 'innrow-button-widget',
+      label: {
+        id: 'Pesan sekarang',
+        en: 'Book now',
+        de: 'Jetzt buchen',
+        it: 'Prenota ora'
+      }[lang] || 'Book now'
+    }
+  ];
+
+  widgets.forEach(widget => {
+    const host = document.getElementById(widget.id);
+    if (!host) return;
+
+    host.replaceChildren();
+
+    const script = document.createElement('script');
+    script.src = 'https://app.innrow.com/embed.js';
+    script.async = true;
+    script.setAttribute('data-innrow', 'gusman-nagreg');
+    script.setAttribute('data-lang', lang);
+
+    if (widget.mode) {
+      script.setAttribute('data-mode', widget.mode);
+    }
+
+    if (widget.label) {
+      script.setAttribute('data-label', widget.label);
+    }
+
+    host.appendChild(script);
+  });
 }
 
 /* =========================
@@ -3730,11 +3752,11 @@ function setLanguage(lang){
   currentLang = lang;
   document.body.dataset.lang = lang;
   document.documentElement.lang = lang;
-  loadInnrowWidget(lang);
+  loadInnrowWidgets(lang);
 
-  /* 🔥 SAVE language so gallery can read it */
+  /* SAVE language so gallery can read it */
   localStorage.setItem('lang', lang);
-
+  
   /* Normal language elements */
   document.querySelectorAll('.lang').forEach(el=>{
     if (el.closest('.map-btn')) return;
