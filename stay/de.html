@@ -77,6 +77,7 @@
       0%,100% { transform: translateY(0); }
       50%     { transform: translateY(-6px); }
     }
+
     @media (prefers-reduced-motion: reduce){
       .tagline{ animation:none; }
     }
@@ -144,6 +145,7 @@
       box-shadow: 0 10px 22px rgba(0,0,0,0.25);
       transition: transform .15s ease, opacity .15s ease, background .15s ease;
     }
+
     @media (hover:hover){
       .button:hover{ transform: translateY(-1px); }
     }
@@ -153,12 +155,14 @@
       background:var(--brandTeal);
       color:#fff;
     }
+
     .whatsapp:hover{ background:var(--brandTealHover); }
 
     .review{
       background:var(--blue);
       color:#fff;
     }
+
     .review:hover{ background:var(--blueHover); }
 
     /* WhatsApp icon inside button */
@@ -175,6 +179,7 @@
       font-size:16px;
       line-height:1.2;
     }
+
     .btn-note{
       margin-top:6px;
       font-size:12px;
@@ -190,6 +195,7 @@
       align-items:center;
       justify-content:center;
     }
+
     .qr{
       width:170px;
       max-width:70%;
@@ -212,6 +218,7 @@
       line-height:1.55;
       text-align:left;     /* keep rules left for readability */
     }
+
     summary{
       cursor:pointer;
       list-style:none;
@@ -223,6 +230,7 @@
       font-weight:900;
       padding:2px 0;
     }
+
     summary::-webkit-details-marker{ display:none; }
 
     .chev{
@@ -230,6 +238,7 @@
       transition: transform .2s ease;
       font-size:18px;
     }
+
     details[open] .chev{ transform: rotate(180deg); }
 
     summary{
@@ -241,15 +250,18 @@
       position:absolute;
       right:18px;                /* keep arrow on the right */
     }
+
     .rules{
       margin-top:12px;
       color:var(--text);
       line-height:1.55;
     }
+
     .rules ul{
       margin:0;
       padding-left:18px;
     }
+
     .rules li{ margin:6px 0; }
 
     /* Footer */
@@ -309,6 +321,7 @@
   opacity:1;
   background:rgba(255,255,255,.12);
 }
+
     .button{
       transition: transform .15s ease, box-shadow .15s ease;
     }
@@ -317,6 +330,7 @@
       transform: scale(0.97);
       box-shadow: 0 6px 14px rgba(0,0,0,0.25);
     }
+
 /* ✅ FIX: force logo size (overrides any bad img{width:100%} rule) */
 .logo img{
   width:320px !important;
@@ -378,13 +392,14 @@
     Nach der Nutzung klicken Sie bitte auf <strong>„Turn Off“ auf dem Bildschirm</strong>, damit der Computer korrekt herunterfährt.
   </div>
 </div>
-    
+
     <div class="card">
     <h2>🕒 Check-in & Check-out</h2>
 <div>
-  Check-in ab <strong>14:00 Uhr</strong>.<br>
+  Check-in ab <strong>14:00 Uhr</strong> und spätestens bis <strong>23:00 Uhr</strong>.<br>
   Check-out bis <strong>12:00 Uhr</strong>.<br><br>
-  Bitte informieren Sie <strong>Ibu Yayah</strong> für die Schlüsselübergabe oder wenn Sie einen späten Check-out wünschen (je nach Verfügbarkeit).
+  Der Check-in erfolgt selbstständig über das Smart Lock. Ihren PIN-Code und die Check-in-Anleitung senden wir Ihnen am Anreisetag zu.<br><br>
+  Ein früherer Check-in oder späterer Check-out ist je nach Verfügbarkeit gegen eine Gebühr von <strong>Rp 50.000</strong> möglich. Bitte bestätigen Sie die Verfügbarkeit am Anreise- bzw. Abreisetag.
 </div>
     </div>
 
@@ -410,15 +425,17 @@
             <li>Halten Sie das Haus und alle Einrichtungen sauber.</li>
             <li>Bitte schalten Sie Licht, Gas und elektronische Geräte aus, wenn Sie das Haus verlassen.</li>
             <li>Benutzte Handtücher/Bettwäsche/Decken: bitte im vorgesehenen Bereich (in der Nähe der Waschmaschine) ablegen.</li>
-            <li>Wasserdruck Toilette/Bidet: Öffnen Sie zuerst leicht den Wasserhahn am Waschbecken und benutzen Sie das Bidet langsam, damit der Wasserdruck starker/stabil bleibt.</li>
+            <li>Wasserdruck Toilette/Bidet: Öffnen Sie zuerst leicht den Wasserhahn am Waschbecken und benutzen Sie das Bidet langsam, damit der Wasserdruck stärker/stabil bleibt.</li>
             <li>Bitte lassen Sie keine Wertsachen unbeaufsichtigt. Verluste durch Fahrlässigkeit liegen in der Verantwortung des Gastes.</li>
             <li>Bei Schäden oder Verlust von Gegenständen informieren Sie bitte sofort den PIC.</li>
             <li>Amenities sind nur für die Nutzung während des Aufenthalts bestimmt (mitnehmbar: Hausschuhe sowie Zahnbürste & Zahnpasta).</li>
             <li>Smart-TV & Streaming: Bitte das Profil „Gusman Homestay“/„Homestay“ verwenden und keine Kontoeinstellungen ändern.</li>
+            <li>Videoüberwachung: CCTV-Kameras befinden sich auf der Terrasse und am Eingang und erfassen die Garage, das Haupttor und die Haustür. Das Smart Lock an der Eingangstür verfügt ebenfalls über eine Kamera.</li>
           </ul>
         </div>
       </details>
     </div>
+
 <div class="card">
   <h2>📍 Standort</h2>
   <div class="muted">Klicken Sie unten, um die Navigation zu öffnen:</div>
@@ -426,6 +443,7 @@
     In Google Maps öffnen
   </a>
 </div>
+
     <div class="card">
       <h2>📍 Ausflugstipps</h2>
       <div class="muted">Vollständigen Guide zu Sehenswürdigkeiten & Fahrzeiten ansehen:</div>
