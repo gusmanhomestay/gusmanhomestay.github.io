@@ -77,6 +77,7 @@
       0%,100% { transform: translateY(0); }
       50%     { transform: translateY(-6px); }
     }
+
     @media (prefers-reduced-motion: reduce){
       .tagline{ animation:none; }
     }
@@ -144,6 +145,7 @@
       box-shadow: 0 10px 22px rgba(0,0,0,0.25);
       transition: transform .15s ease, opacity .15s ease, background .15s ease;
     }
+
     @media (hover:hover){
       .button:hover{ transform: translateY(-1px); }
     }
@@ -153,12 +155,14 @@
       background:var(--brandTeal);
       color:#fff;
     }
+
     .whatsapp:hover{ background:var(--brandTealHover); }
 
     .review{
       background:var(--blue);
       color:#fff;
     }
+
     .review:hover{ background:var(--blueHover); }
 
     /* WhatsApp icon inside button */
@@ -175,6 +179,7 @@
       font-size:16px;
       line-height:1.2;
     }
+
     .btn-note{
       margin-top:6px;
       font-size:12px;
@@ -190,6 +195,7 @@
       align-items:center;
       justify-content:center;
     }
+
     .qr{
       width:170px;
       max-width:70%;
@@ -212,6 +218,7 @@
       line-height:1.55;
       text-align:left;     /* keep rules left for readability */
     }
+
     summary{
       cursor:pointer;
       list-style:none;
@@ -223,6 +230,7 @@
       font-weight:900;
       padding:2px 0;
     }
+
     summary::-webkit-details-marker{ display:none; }
 
     .chev{
@@ -230,6 +238,7 @@
       transition: transform .2s ease;
       font-size:18px;
     }
+
     details[open] .chev{ transform: rotate(180deg); }
 
     summary{
@@ -241,15 +250,18 @@
       position:absolute;
       right:18px;                /* keep arrow on the right */
     }
+
     .rules{
       margin-top:12px;
       color:var(--text);
       line-height:1.55;
     }
+
     .rules ul{
       margin:0;
       padding-left:18px;
     }
+
     .rules li{ margin:6px 0; }
 
     /* Footer */
@@ -275,40 +287,41 @@
       display:block;     /* always moves to next line */
     }
 
-   .lang-switch{
-  display:flex;
-  justify-content:center;
-  gap:14px;
-  margin-bottom:18px;
-}
+    .lang-switch{
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      margin-bottom:18px;
+    }
 
-.lang{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:6px;
-  border-radius:12px;
-  border:1px solid rgba(255,255,255,.25);
-  opacity:.6;
-  transition:.2s ease;
-}
+    .lang{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:6px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.25);
+      opacity:.6;
+      transition:.2s ease;
+    }
 
-.lang img{
-  width:26px;
-  height:auto;
-  display:block;
-  border-radius:4px;
-}
+    .lang img{
+      width:26px;
+      height:auto;
+      display:block;
+      border-radius:4px;
+    }
 
-.lang:hover{
-  opacity:1;
-  transform:translateY(-2px);
-}
+    .lang:hover{
+      opacity:1;
+      transform:translateY(-2px);
+    }
 
-.lang.active{
-  opacity:1;
-  background:rgba(255,255,255,.12);
-}
+    .lang.active{
+      opacity:1;
+      background:rgba(255,255,255,.12);
+    }
+
     .button{
       transition: transform .15s ease, box-shadow .15s ease;
     }
@@ -317,19 +330,20 @@
       transform: scale(0.97);
       box-shadow: 0 6px 14px rgba(0,0,0,0.25);
     }
-/* ✅ FIX: force logo size (overrides any bad img{width:100%} rule) */
-.logo img{
-  width:320px !important;
-  max-width:92% !important;
-  height:auto !important;
-}
 
-/* small screens */
-@media (max-width:420px){
-  .logo img{
-    width:250px !important;
-  }
-}
+    /* ✅ FIX: force logo size (overrides any bad img{width:100%} rule) */
+    .logo img{
+      width:320px !important;
+      max-width:92% !important;
+      height:auto !important;
+    }
+
+    /* small screens */
+    @media (max-width:420px){
+      .logo img{
+        width:250px !important;
+      }
+    }
   </style>
 </head>
 
@@ -343,19 +357,19 @@
       </div>
 
       <div class="lang-switch">
-  <a href="/stay/id.html" class="lang" onclick="localStorage.setItem('langChosen','id')">
-    <img src="/flags/id.png" alt="Indonesian">
-  </a>
-  <a href="/stay/en.html" class="lang" onclick="localStorage.setItem('langChosen','en')">
-    <img src="/flags/en.png" alt="English">
-  </a>
-  <a href="/stay/de.html" class="lang" onclick="localStorage.setItem('langChosen','de')">
-    <img src="/flags/de.png" alt="Deutsch">
-  </a>
-  <a href="/stay/it.html" class="lang" onclick="localStorage.setItem('langChosen','it')">
-    <img src="/flags/it.png" alt="Italiano">
-  </a>
-</div>
+        <a href="/stay/id.html" class="lang" onclick="localStorage.setItem('langChosen','id')">
+          <img src="/flags/id.png" alt="Indonesian">
+        </a>
+        <a href="/stay/en.html" class="lang" onclick="localStorage.setItem('langChosen','en')">
+          <img src="/flags/en.png" alt="English">
+        </a>
+        <a href="/stay/de.html" class="lang" onclick="localStorage.setItem('langChosen','de')">
+          <img src="/flags/de.png" alt="Deutsch">
+        </a>
+        <a href="/stay/it.html" class="lang active" onclick="localStorage.setItem('langChosen','it')">
+          <img src="/flags/it.png" alt="Italiano">
+        </a>
+      </div>
 
       <h1>Benvenuto a Gusman Homestay</h1>
       <p class="subtitle">
@@ -370,22 +384,23 @@
       <div class="muted">Password: <strong style="color:var(--text)">Nagreg2025!</strong></div>
     </div>
 
-<div class="card">
-  <h2>💻 Computer per gli Ospiti</h2>
-  <div class="muted">
-    Questo computer per gli ospiti può essere utilizzato per navigare su internet, ascoltare musica, guardare video o ordinare dal minibar.<br><br>
-    Il computer può essere acceso premendo il <strong>pulsante di accensione dietro il monitor sul lato sinistro</strong>.<br><br>
-    Dopo l’utilizzo, premere il <strong>pulsante “Turn Off” sullo schermo</strong> per spegnere correttamente il computer.
-  </div>
-</div>
-    
     <div class="card">
-    <h2>🕒 Check-in & Check-out</h2>
-<div>
-  Check-in dalle <strong>14:00</strong>.<br>
-  Check-out entro le <strong>12:00</strong>.<br><br>
-  Si prega di informare <strong>Ibu Yayah</strong> per la restituzione delle chiavi o per richiedere un late check-out (soggetto a disponibilità).
-</div>
+      <h2>💻 Computer per gli Ospiti</h2>
+      <div class="muted">
+        Questo computer per gli ospiti può essere utilizzato per navigare su internet, ascoltare musica, guardare video o ordinare dal minibar.<br><br>
+        Il computer può essere acceso premendo il <strong>pulsante di accensione dietro il monitor sul lato sinistro</strong>.<br><br>
+        Dopo l’utilizzo, premere il <strong>pulsante “Turn Off” sullo schermo</strong> per spegnere correttamente il computer.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🕒 Check-in & Check-out</h2>
+      <div>
+        Check-in dalle <strong>14:00 alle 23:00 WIB</strong>.<br>
+        Check-out entro le <strong>12:00 WIB</strong>.<br><br>
+        Il check-in è autonomo tramite serratura smart. Il PIN e le istruzioni per il check-in saranno inviati il giorno dell’arrivo.<br><br>
+        Il check-in anticipato o il check-out posticipato sono disponibili al costo di <strong>Rp50.000</strong>, in base alla disponibilità. La conferma sarà data il giorno dell’arrivo o della partenza.
+      </div>
     </div>
 
     <div class="card">
@@ -415,17 +430,20 @@
             <li>In caso di danni o smarrimento di oggetti, informare immediatamente il PIC.</li>
             <li>I servizi (amenities) sono solo per l’uso durante il soggiorno (è consentito portare via: pantofole, spazzolino e dentifricio).</li>
             <li>Smart TV & streaming: utilizzare il profilo “Gusman Homestay”/“Homestay” e non modificare account o impostazioni.</li>
+            <li>Le telecamere CCTV si trovano sulla terrazza/ingresso e coprono il garage, il cancello principale e la porta d’ingresso. Anche la serratura smart sulla porta d’ingresso è dotata di una telecamera.</li>
           </ul>
         </div>
       </details>
     </div>
-<div class="card">
-  <h2>📍 Posizione</h2>
-  <div class="muted">Clicca qui per aprire la navigazione:</div>
-  <a class="button review" href="https://maps.google.com/?q=Gusman+Homestay+Nagreg" target="_blank" rel="noopener">
-    Apri su Google Maps
-  </a>
-</div>
+
+    <div class="card">
+      <h2>📍 Posizione</h2>
+      <div class="muted">Clicca qui per aprire la navigazione:</div>
+      <a class="button review" href="https://maps.google.com/?q=Gusman+Homestay+Nagreg" target="_blank" rel="noopener">
+        Apri su Google Maps
+      </a>
+    </div>
+
     <div class="card">
       <h2>📍 Consigli di viaggio</h2>
       <div class="muted">Consulta la guida completa su attrazioni & tempi di percorrenza:</div>
